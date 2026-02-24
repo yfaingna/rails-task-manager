@@ -13,3 +13,42 @@
  *= require_tree .
  *= require_self
  */
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: 'Montserrat', sans-serif;
+};
+
+:root {
+  --bs-primary: #6f8fb3;
+  --bs-primary-rgb: 111, 143, 179;
+}
+
+/* Override link colors globally */
+a {
+  color: #6f8fb3;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #5b7899;
+  text-decoration: underline;
+}
+
+/* Optional: make visited links not turn purple */
+a:visited {
+  color: #6f8fb3;
+}
+
+.btn-primary {
+  background-color: #6f8fb3;
+  border-color: #6f8fb3;
+}
+
+.btn-primary:hover {
+  background-color: #5b7899;
+  border-color: #5b7899;
+}

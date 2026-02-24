@@ -1,0 +1,18 @@
+<div class="card shadow-sm">
+  <div class="card-body">
+
+    <h3 class="card-title mb-3"><%= @task.title %></h3>
+    <p class="card-text text-muted"><%= @task.details %></p>
+    <p>Status:
+       <% if @task.completed %>
+        <span class="badge bg-success">Completed</span>
+      <% else %>
+        <span class="badge bg-secondary">Pending</span>
+      <% end %>
+  </div>
+</div>
+
+<div class="d-flex justify-content-between mt-4">
+  <%= link_to "Edit this task", edit_task_path(@task), class: "btn btn-outline-primary btn-sm" %>
+  <%= link_to "← Back to list", tasks_path, class: "btn btn-outline-secondary btn-sm" %>
+</div>

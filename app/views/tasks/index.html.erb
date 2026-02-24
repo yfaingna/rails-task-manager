@@ -1,0 +1,28 @@
+<div class="container mt-5">
+  <h1 class="mb-4">My tasks</h1>
+
+  <ul class="list-group">
+    <% @tasks.each do |task| %>
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <!-- We need to add form inside this title and loop for the checkbox-->
+        <div>
+          <%= form_with model: task, class: "d-inline" do |f| %>
+          <%= f.check_box :completed, class: "form-check-input me-2", onchange: 'this.form.submit();' %>
+          <!-- submit the form when the checkbox changes -->
+          <% end %>
+          <%= link_to task.title, task_path(task), class: "ms-2 text-decoration-none" %>
+        </div>
+        <%= link_to task_path(task),
+            data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+            class: "text-danger" do %>
+            <i class="fa-solid fa-trash"></i>
+         <% end %>
+    </li>
+    <% end %>
+  </ul>
+
+  <div class="text-center mt-5">
+  <h3><%= link_to "Create a task", new_task_path, class: "btn btn-light btn-sm border" %></h3>
+  </div>
+
+</div>
